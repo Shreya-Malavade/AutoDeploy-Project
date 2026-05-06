@@ -1,0 +1,22 @@
+# Containerfile — instructions for podman/docker to build our app image.
+# (A Containerfile is the same idea as a Dockerfile; podman supports both names.)
+
+# Start from a slim official Python image. "slim" = small base, faster pulls.
+FROM python:3.12-slim
+
+# All following commands run inside /app inside the container.
+WORKDIR /app
+
+# Copy requirements first and install — separately from the app code so that
+# Docker/podman can cache this layer. If only app.py changes, we skip pip install.
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+
+# Now copy the actual app code into the image.
+COPY app.py .
+
+# Document that the container listens on 8080 (informational only).
+EXPOSE 8080
+
+# The command podman runs when the container starts.
+CMD ["python", "app.py"]

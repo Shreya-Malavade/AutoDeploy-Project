@@ -1,0 +1,3 @@
+# Python dependencies for our app.
+# Pinning versions so the build is reproducible — same deps every time.
+flask==3.0.3
